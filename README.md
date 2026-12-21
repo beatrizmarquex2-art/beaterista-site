@@ -1,2 +1,0 @@
-# beaterista-site
-casa nova 

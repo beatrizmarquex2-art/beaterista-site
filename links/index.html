@@ -30,8 +30,9 @@ h1 em{color:#e3192d}
 a.card{display:flex;align-items:center;gap:14px;text-decoration:none;color:#f2eee5;background:rgba(255,255,255,.06);border:1px solid rgba(242,238,229,.16);border-radius:18px;padding:16px 18px;margin-bottom:12px;backdrop-filter:blur(8px);transition:transform .18s,border-color .18s,background .18s}
 a.card:hover,a.card:focus-visible{transform:translateY(-2px);border-color:#e3192d;background:rgba(227,25,45,.14);outline:none}
 a.card.destaque{background:linear-gradient(120deg,#8e071b,#e3192d);border-color:transparent;box-shadow:0 14px 36px rgba(227,25,45,.35)}
-.ic{font-size:1.45rem;width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;background:rgba(10,20,48,.55);border-radius:12px}
-a.card.destaque .ic{background:rgba(0,0,0,.25)}
+.ic{width:56px;height:56px;flex:0 0 56px;display:grid;place-items:center}
+.ic img{width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+a.card.destaque .ic,a.card.destaque .ic img{width:64px;height:64px;flex-basis:64px}
 .tx{flex:1;min-width:0}
 .tx b{display:block;font-size:1.02rem}
 .tx span{display:block;color:#cfd6e4;font-size:.85rem;margin-top:2px;line-height:1.4}
@@ -52,56 +53,56 @@ footer a{color:#cfd6e4}
   </div>
 
   <a class="card destaque" href="https://play.beaterista.com.br/">
-    <span class="ic">🎮</span>
+    <span class="ic"><img src="icones/01-play.png" alt="Beaterista Play" width="256" height="256" loading="lazy"></span>
     <span class="tx"><b>Beaterista Play</b><span>educação musical interativa — toque e jogue</span></span>
     <span class="seta">→</span>
   </a>
   <a class="card" href="https://www.youtube.com/@beateristadrummer?sub_confirmation=1">
-    <span class="ic">▶️</span>
+    <span class="ic"><img src="icones/02-youtube.png" alt="YouTube" width="256" height="256" loading="lazy"></span>
     <span class="tx"><b>YouTube — canal</b><span>drum covers, drum cam, vlogs e unboxings · seg, qua e sex às 16h</span></span>
     <span class="seta">→</span>
   </a>
   <a class="card" href="https://www.instagram.com/beaterista_/">
-    <span class="ic">📸</span>
+    <span class="ic"><img src="icones/03-instagram.png" alt="Instagram" width="256" height="256" loading="lazy"></span>
     <span class="tx"><b>Instagram @beaterista_</b><span>bastidores, shows e rotina de artista</span></span>
     <span class="seta">→</span>
   </a>
   <a class="card" href="https://www.tiktok.com/@beaterista">
-    <span class="ic">🎵</span>
+    <span class="ic"><img src="icones/04-tiktok.png" alt="TikTok" width="256" height="256" loading="lazy"></span>
     <span class="tx"><b>TikTok @beaterista</b><span>cortes, lives e batucando</span></span>
     <span class="seta">→</span>
   </a>
 
   <p class="rotulo">escola e materiais</p>
   <a class="card" href="https://beaterista.com.br/#escola">
-    <span class="ic">🥁</span>
+    <span class="ic"><img src="icones/05-escola.png" alt="Escola de Música" width="256" height="256" loading="lazy"></span>
     <span class="tx"><b>Beaterista — Escola de Música</b><span>aulas em Araçatuba/SP e o universo da escola</span></span>
     <span class="seta">→</span>
   </a>
   <a class="card" href="https://www.instagram.com/beaterista.escolademusica/">
-    <span class="ic">🏫</span>
+    <span class="ic"><img src="icones/06-instagram-escola.png" alt="Instagram da escola" width="256" height="256" loading="lazy"></span>
     <span class="tx"><b>Instagram da escola</b><span>@beaterista.escolademusica</span></span>
     <span class="seta">→</span>
   </a>
   <a class="card" href="https://jogos.beaterista.com.br/vendas/">
-    <span class="ic">📚</span>
+    <span class="ic"><img src="icones/07-materiais.png" alt="Materiais e produtos" width="256" height="256" loading="lazy"></span>
     <span class="tx"><b>Materiais e produtos</b><span>apostilas, combos e o passe da Play</span></span>
     <span class="seta">→</span>
   </a>
   <a class="card" href="https://www.instagram.com/beaterista.play/">
-    <span class="ic">🤖</span>
+    <span class="ic"><img src="icones/08-instagram-play.png" alt="Instagram da Play" width="256" height="256" loading="lazy"></span>
     <span class="tx"><b>Instagram da Play</b><span>@beaterista.play — Robôterista Paul e os jogos</span></span>
     <span class="seta">→</span>
   </a>
 
   <p class="rotulo">site e contato</p>
   <a class="card" href="https://beaterista.com.br/">
-    <span class="ic">🌐</span>
+    <span class="ic"><img src="icones/09-site.png" alt="Site" width="256" height="256" loading="lazy"></span>
     <span class="tx"><b>beaterista.com.br</b><span>carreira, imprensa, marcas e portfólio</span></span>
     <span class="seta">→</span>
   </a>
   <a class="card" href="mailto:contato@beaterista.com.br">
-    <span class="ic">✉️</span>
+    <span class="ic"><img src="icones/10-contato.png" alt="Contato" width="256" height="256" loading="lazy"></span>
     <span class="tx"><b>Contato</b><span>contato@beaterista.com.br — shows, marcas e parcerias</span></span>
     <span class="seta">→</span>
   </a>

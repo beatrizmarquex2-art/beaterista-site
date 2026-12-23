@@ -19,10 +19,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;1,6..96,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,sans-serif;color:#f2eee5;min-height:100svh;background:radial-gradient(900px 600px at 85% -10%,rgba(227,25,45,.35),transparent 60%),radial-gradient(800px 700px at -10% 110%,rgba(32,59,84,.9),transparent 60%),linear-gradient(160deg,#0a1430,#111111 70%);padding:32px 18px 48px}
-main{max-width:520px;margin:0 auto}
-.top{text-align:center;margin-bottom:26px}
-.top img{width:118px;height:118px;object-fit:cover;border-radius:50%;border:3px solid #e3192d;box-shadow:0 12px 40px rgba(227,25,45,.35)}
+body{font-family:Inter,system-ui,sans-serif;color:#f2eee5;min-height:100svh;position:relative;overflow-x:hidden;background:radial-gradient(900px 620px at 88% -12%,rgba(227,25,45,.42),transparent 62%),radial-gradient(760px 620px at -18% 18%,rgba(32,59,84,.95),transparent 64%),radial-gradient(680px 520px at 112% 78%,rgba(142,7,27,.38),transparent 62%),radial-gradient(520px 420px at 8% 108%,rgba(170,133,78,.20),transparent 60%),linear-gradient(165deg,#0a1430 0%,#071026 42%,#111111 78%,#18060d 100%);background-attachment:fixed;padding:36px 18px 52px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 0%,rgba(242,238,229,.10),transparent 42%),repeating-linear-gradient(115deg,rgba(242,238,229,.025) 0 1px,transparent 1px 7px),radial-gradient(rgba(242,238,229,.13) 1px,transparent 1.4px);background-size:auto,auto,26px 26px;opacity:.55;mix-blend-mode:screen}
+body::after{content:"";position:fixed;inset:-22% -10% auto;height:62svh;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(227,25,45,.26),transparent 62%);filter:blur(18px);animation:brilho 9s ease-in-out infinite alternate}
+@keyframes brilho{from{transform:translateY(-3%) scale(1);opacity:.72}to{transform:translateY(3%) scale(1.06);opacity:1}}
+main{max-width:520px;margin:0 auto;position:relative;z-index:1}
+.top{text-align:center;margin-bottom:28px}
+.foto{position:relative;display:inline-grid;place-items:center;width:148px;height:148px;border-radius:50%;padding:5px;background:conic-gradient(from 210deg,#e3192d,#aa854e 22%,#203b54 46%,#8e071b 68%,#e3192d 100%);box-shadow:0 22px 58px rgba(227,25,45,.38),0 10px 34px rgba(0,0,0,.58),inset 0 0 0 1px rgba(242,238,229,.28);animation:flutua 6s ease-in-out infinite}
+.foto::before{content:"";position:absolute;inset:-13px;border-radius:50%;border:1px solid rgba(170,133,78,.48);box-shadow:0 0 0 7px rgba(227,25,45,.07),0 0 42px rgba(227,25,45,.28);pointer-events:none}
+.foto::after{content:"";position:absolute;inset:-27px;border-radius:50%;background:radial-gradient(circle,transparent 58%,rgba(227,25,45,.16) 68%,transparent 76%);pointer-events:none}
+.top img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid #0a1430;box-shadow:inset 0 0 0 1px rgba(242,238,229,.35),0 8px 26px rgba(0,0,0,.5);position:relative;z-index:1}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){body::after,.foto{animation:none}}
 h1{font-family:"Bodoni Moda",serif;font-size:2.1rem;margin-top:14px;letter-spacing:.5px}
 h1 em{color:#e3192d}
 .sub{color:#cfd6e4;font-size:.95rem;margin-top:6px;line-height:1.5}
@@ -47,7 +55,7 @@ footer a{color:#cfd6e4}
 <body>
 <main>
   <div class="top">
-    <img src="https://beaterista.com.br/img/beatriz-marques-03.webp" alt="Beatriz Marques">
+    <span class="foto"><img src="https://beaterista.com.br/img/beatriz-marques-03.webp" alt="Beatriz Marques"></span>
     <h1>bea<em>terista</em></h1>
     <p class="sub"><b>Beatriz Marques</b> — baterista, professora e fundadora da Beaterista.<br>artista por natureza. empresária por construção.</p>
   </div>

@@ -1262,7 +1262,7 @@ document.documentElement.classList.add('js');
   v.playsInline=true;v.loop=true;v.autoplay=true;
   const badge=[...card.querySelectorAll('span')].find(el=>el.textContent.includes('toque p/ som'))||null;
   const x={video:v,visible:false,userPaused:false,manual:false,soundCard:!!badge,soundOn:false,badge};states.set(card,x);
-  if(badge)badge.dataset.soundBadge='1';
+  if(badge){badge.dataset.soundBadge='1';badge.style.whiteSpace='nowrap'}
   v.addEventListener('volumechange',()=>{if(!x.soundOn)silence(v)});
   v.addEventListener('loadeddata',()=>card.classList.add('inline-has-frame'));
   const preview=Number(card.dataset.preview)||0;

@@ -1221,6 +1221,8 @@ document.documentElement.classList.add('js');
  const active=new Set();
  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
  function silence(v){if(!v.muted)v.muted=true;if(!v.defaultMuted)v.defaultMuted=true;if(v.volume!==0)v.volume=0}
+ function unsilence(v){v.removeAttribute('muted');v.defaultMuted=false;v.muted=false;v.volume=1;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','')}
+ function setBadge(x){if(x.badge)x.badge.textContent=x.soundOn?'🔊 som ligado · toque p/ pausar':'🔊 toque p/ som'}
  function setPlaying(card,on){
   card.classList.toggle('inline-playing',on);
   card.setAttribute('aria-label',(on?'Pausar: ':'Reproduzir: ')+(card.dataset.t||'vídeo'));
@@ -1229,22 +1231,23 @@ document.documentElement.classList.add('js');
  function start(card,manual=false){
   const x=states.get(card);if(!x||document.hidden||(x.userPaused&&!manual)||(!manual&&reduceMotion.matches))return;
   const v=x.video;
-  silence(v);
+  if(x.soundOn)unsilence(v);else silence(v);
   if(!v.getAttribute('src')){v.src=v.dataset.inlineSrc||card.dataset.v;v.load()}
   // A muted inline video can autoplay on iPhone; a tap is a fallback for low-power mode.
   let attempt;
   try{attempt=v.play()}catch(e){setPlaying(card,false);return}
   if(attempt&&attempt.catch)attempt.catch(()=>setPlaying(card,false));
  }
- function stop(card){
+ function stop(card,resetSound=false){
   const x=states.get(card);if(!x)return;
   x.video.pause();setPlaying(card,false);
+  if(resetSound&&x.soundOn){x.soundOn=false;silence(x.video);setBadge(x)}
  }
  const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
   for(const entry of entries){
    const card=entry.target,x=states.get(card);if(!x)continue;
    x.visible=entry.isIntersecting&&entry.intersectionRatio>=.45;
-   if(x.visible){active.add(card);start(card)}else{active.delete(card);stop(card)}
+   if(x.visible){active.add(card);start(card)}else{active.delete(card);stop(card,true)}
   }
  },{threshold:[0,.45,.8]}):null;
  function register(card){
@@ -1257,12 +1260,14 @@ document.documentElement.classList.add('js');
   card.setAttribute('aria-pressed','false');
   silence(v);
   v.playsInline=true;v.loop=true;v.autoplay=true;
-  const x={video:v,visible:false,userPaused:false};states.set(card,x);
-  v.addEventListener('volumechange',()=>silence(v));
+  const badge=[...card.querySelectorAll('span')].find(el=>el.textContent.includes('toque p/ som'))||null;
+  const x={video:v,visible:false,userPaused:false,manual:false,soundCard:!!badge,soundOn:false,badge};states.set(card,x);
+  if(badge)badge.dataset.soundBadge='1';
+  v.addEventListener('volumechange',()=>{if(!x.soundOn)silence(v)});
   v.addEventListener('loadeddata',()=>card.classList.add('inline-has-frame'));
   const preview=Number(card.dataset.preview)||0;
-  if(preview>0)v.addEventListener('timeupdate',()=>{if(v.currentTime>=preview&&!v.seeking)v.currentTime=0;});
-  v.addEventListener('playing',()=>{silence(v);if(!card.isConnected||document.hidden||(!x.visible&&!x.manual)){v.pause();return}card.classList.add('inline-has-frame');setPlaying(card,true)});
+  if(preview>0)v.addEventListener('timeupdate',()=>{if(!x.soundOn&&v.currentTime>=preview&&!v.seeking)v.currentTime=0;});
+  v.addEventListener('playing',()=>{if(!x.soundOn)silence(v);if(!card.isConnected||document.hidden||(!x.visible&&!x.manual)){v.pause();return}card.classList.add('inline-has-frame');setPlaying(card,true)});
   v.addEventListener('pause',()=>setPlaying(card,false));
   v.addEventListener('error',()=>{card.classList.remove('inline-has-frame');setPlaying(card,false)});
   setPlaying(card,false);
@@ -1291,8 +1296,13 @@ document.documentElement.classList.add('js');
   register(card);
   const x=states.get(card);if(!x)return;
   event.preventDefault();
-  if(!x.video.paused){x.userPaused=true;stop(card)}
-  else{x.userPaused=false;x.manual=true;start(card,true)}
+  if(x.soundCard&&!x.soundOn){
+   // iOS: unmute synchronously inside the tap gesture, then play.
+   document.querySelectorAll(selector).forEach(other=>{const ox=states.get(other);if(other!==card&&ox&&ox.soundOn){ox.userPaused=true;stop(other,true)}});
+   x.soundOn=true;x.userPaused=false;x.manual=true;unsilence(x.video);setBadge(x);start(card,true);
+  }
+  else if(!x.video.paused){x.userPaused=true;stop(card)}
+  else{x.userPaused=false;x.manual=true;if(x.soundOn)unsilence(x.video);start(card,true)}
  });
  document.addEventListener('visibilitychange',()=>{active.forEach(card=>document.hidden?stop(card):start(card))});
  reduceMotion.addEventListener('change',()=>active.forEach(card=>reduceMotion.matches?stop(card):start(card)));
